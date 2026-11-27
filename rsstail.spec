@@ -2,13 +2,13 @@ Summary:	RSS reader
 Summary(hu.UTF-8):	RSS olvasó
 Summary(pl.UTF-8):	Czytnik RSS
 Name:		rsstail
-Version:	1.8
-Release:	2
+Version:	2.2
+Release:	1
 License:	GPL
 Group:		Applications/Text
-Source0:	http://www.vanheusden.com/rsstail/%{name}-%{version}.tgz
-# Source0-md5:	4d28a67b67c55c8c6de7c5ab4099faab
-URL:		http://www.vanheusden.com/rsstail/
+Source0:	https://github.com/folkertvanheusden/rsstail/archive/v%{version}/%{name}-%{version}.tar.gz
+# Source0-md5:	132cf12cab86521ab06f1b71e7f2c006
+URL:		https://github.com/folkertvanheusden/rsstail
 BuildRequires:	libmrss-devel
 BuildRequires:	pkgconfig
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -40,13 +40,14 @@ rm -rf $RPM_BUILD_ROOT
 install -d $RPM_BUILD_ROOT{%{_bindir},%{_mandir}/man1}
 
 %{__make} install \
-	DESTDIR=$RPM_BUILD_ROOT
+	bindir=$RPM_BUILD_ROOT%{_bindir} \
+	mandir=$RPM_BUILD_ROOT%{_mandir}/man1
 
 %clean
 rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc readme.txt
+%doc README.md
 %attr(755,root,root) %{_bindir}/rsstail
 %{_mandir}/man1/rsstail.1*
